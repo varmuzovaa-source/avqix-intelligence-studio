@@ -23,6 +23,7 @@ Pro agentury a freelancery, kteří vedou víc klientů, a pro začátečníky v
 ## Co umí
 
 - **Cíle a rady** (`/cile`): zadání cílů, porovnání skutečnost × cíl, rady po kampaních, Předat.
+- **Seniorní rádce** (`/radce`): druhý názor stratéga, výkonnostního specialisty a brand managera (co vidí, proč na tom záleží, co změnit, na co si dát pozor), MER, hranice ziskovosti z marže, devět kontrolních otázek a zadání ke zkopírování pro Claude. Jde o pevná pravidla s orientačními hranicemi, ne o AI.
 - **Vlastní klienti** (`/klienti`): přidání klienta, nebo načtení všech klientů ze složky `AGENTURA/klienti` (včetně ID účtů a cílů z jejich `ppc/ppc.md`). Klient začíná prázdný, bez vymyšlených čísel.
 - **Přehled a kampaně pro vlastní klienty:** náklady, tržby, ROAS, výsledky, graf vývoje v čase po dnech, rozpad po kanálech, tabulka kampaní, export CSV.
 - **E-mailing:** import CSV z e-mailového nástroje, cíle pro otevřenost, prokliky a odhlášení a rady k nejslabším e-mailům.

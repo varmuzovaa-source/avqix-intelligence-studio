@@ -17,6 +17,7 @@ import { Route as KlientiRouteImport } from './routes/klienti'
 import { Route as NastaveniRouteImport } from './routes/nastaveni'
 import { Route as OrganikaRouteImport } from './routes/organika'
 import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as RadceRouteImport } from './routes/radce'
 import { Route as ReportyRouteImport } from './routes/reporty'
 import { Route as SearchConsoleRouteImport } from './routes/search-console'
 import { Route as UkolyRouteImport } from './routes/ukoly'
@@ -64,6 +65,11 @@ const ProfilRoute = ProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RadceRoute = RadceRouteImport.update({
+  id: '/radce',
+  path: '/radce',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReportyRoute = ReportyRouteImport.update({
   id: '/reporty',
   path: '/reporty',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/nastaveni': typeof NastaveniRoute
   '/organika': typeof OrganikaRoute
   '/profil': typeof ProfilRoute
+  '/radce': typeof RadceRoute
   '/reporty': typeof ReportyRoute
   '/search-console': typeof SearchConsoleRoute
   '/ukoly': typeof UkolyRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/nastaveni': typeof NastaveniRoute
   '/organika': typeof OrganikaRoute
   '/profil': typeof ProfilRoute
+  '/radce': typeof RadceRoute
   '/reporty': typeof ReportyRoute
   '/search-console': typeof SearchConsoleRoute
   '/ukoly': typeof UkolyRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/nastaveni': typeof NastaveniRoute
   '/organika': typeof OrganikaRoute
   '/profil': typeof ProfilRoute
+  '/radce': typeof RadceRoute
   '/reporty': typeof ReportyRoute
   '/search-console': typeof SearchConsoleRoute
   '/ukoly': typeof UkolyRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/nastaveni'
     | '/organika'
     | '/profil'
+    | '/radce'
     | '/reporty'
     | '/search-console'
     | '/ukoly'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/nastaveni'
     | '/organika'
     | '/profil'
+    | '/radce'
     | '/reporty'
     | '/search-console'
     | '/ukoly'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/nastaveni'
     | '/organika'
     | '/profil'
+    | '/radce'
     | '/reporty'
     | '/search-console'
     | '/ukoly'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   NastaveniRoute: typeof NastaveniRoute
   OrganikaRoute: typeof OrganikaRoute
   ProfilRoute: typeof ProfilRoute
+  RadceRoute: typeof RadceRoute
   ReportyRoute: typeof ReportyRoute
   SearchConsoleRoute: typeof SearchConsoleRoute
   UkolyRoute: typeof UkolyRoute
@@ -270,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/radce': {
+      id: '/radce'
+      path: '/radce'
+      fullPath: '/radce'
+      preLoaderRoute: typeof RadceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reporty': {
       id: '/reporty'
       path: '/reporty'
@@ -324,6 +344,7 @@ const rootRouteChildren: RootRouteChildren = {
   NastaveniRoute: NastaveniRoute,
   OrganikaRoute: OrganikaRoute,
   ProfilRoute: ProfilRoute,
+  RadceRoute: RadceRoute,
   ReportyRoute: ReportyRoute,
   SearchConsoleRoute: SearchConsoleRoute,
   UkolyRoute: UkolyRoute,
