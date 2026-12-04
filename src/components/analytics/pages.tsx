@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { ArrowUpRight, Sparkles, Users, FileChartColumn, Download, Check, Link2, CircleAlert, Globe2, Mail, ShieldCheck, Plus, Trash2 } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Users, FileChartColumn, Download, Check, Link2, CircleAlert, Globe2, Mail, ShieldCheck, Plus, Trash2, Upload, Target, ListChecks } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PageHeader, SectionHeading } from './controls';
 import { Metrics } from './metrics';
@@ -19,7 +19,12 @@ import { gscReportRows } from '@/lib/search-console';
 import { clients, demoClients, modelLabels, getModelKpis, getAnalytics, money, number, downloadCsv, getKeywords, getRecommendations } from '@/lib/analytics-data';
 export function OverviewPage() {
  const {client}=useWorkspace();
- return <main className="page-content"><PageHeader title="Přehled výkonu" description="Váš marketing v souvislostech. Všechno důležité na jednom místě."/><Metrics/><div className="insight-strip"><span className="insight-icon"><Sparkles size={17}/></span><strong>Za čísly je příležitost.</strong><span>{clients[client]}: remarketing dosahuje ROAS {(6.18 + client * .12).toFixed(2).replace('.', ',')}×. Zvažte přesun části rozpočtu z prospectingu.</span><Button asChild variant="ghost" size="sm"><Link to="/kampane">Prozkoumat<ArrowUpRight/></Link></Button></div><div className="charts-grid"><PerformanceChart/><ChannelChart/></div><CampaignTable compact/><Recommendations areas={['keywords','google','meta','crm']} title="Doporučení napříč kanály"/><Creatives/></main>;
+ return <main className="page-content"><PageHeader title="Přehled výkonu" description="Váš marketing v souvislostech. Všechno důležité na jednom místě."/><Metrics/><div className="insight-strip"><span className="insight-icon"><Sparkles size={17}/></span><strong>Za čísly je příležitost.</strong><span>{clients[client]}: remarketing dosahuje ROAS {(6.18 + client * .12).toFixed(2).replace('.', ',')}×. Zvažte přesun části rozpočtu z prospectingu.</span><Button asChild variant="ghost" size="sm"><Link to="/kampane">Prozkoumat<ArrowUpRight/></Link></Button></div><div className="charts-grid"><PerformanceChart/><ChannelChart/></div><div className="overview-columns"><div className="overview-main"><CampaignTable compact/></div><OverviewAside/></div><Recommendations areas={['keywords','google','meta','crm']} title="Doporučení napříč kanály"/><Creatives/></main>;
+}
+function OverviewAside() {
+ const {client,period,reco}=useWorkspace();
+ const top=getRecommendations(client,period).find(r=>reco[r.area]&&r.priority==='Vysoká');
+ return <aside className="overview-side">{top&&<section className="priority-card"><small>Doporučení s vysokou prioritou</small><h2>{top.title}</h2><p>{top.action}</p><Link to="/ukoly">Otevřít úkoly</Link></section>}<section className="quick-card"><h2>Rychlé akce</h2><div className="quick-grid"><Link to="/datove-zdroje"><Upload size={20}/>Nahrát CSV</Link><Link to="/cile"><Target size={20}/>Cíle a rady</Link><Link to="/ukoly"><ListChecks size={20}/>Úkoly týmu</Link><Link to="/reporty"><FileChartColumn size={20}/>Reporty</Link></div></section></aside>;
 }
 export function OrganicPage() {
  const {client,period}=useWorkspace();const data=getAnalytics(client,period);
